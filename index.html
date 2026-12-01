@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SensLab · FPS Sensitivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: preciso e competitivo, come la scheda tecnica di un team esports; poche parole, numeri grandi
+   IDEA: il tappetino da gioco con righello: la sensibilità diventa centimetri reali, poi un'arena di prova
+   PICTURE: pannello notturno viola con il valore cm/360 enorme e il tappetino in scala; arena 3D nel test
+   COLOUR and TYPE: notte viola #0e0c14, carte #17141f, viola #8b5cf6 come accento unico; Inter Tight titoli, Inter testo
+   LAYOUT: barra a schede; ogni vista apre con il suo strumento in alto, dettagli sotto in carte */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f4fa,#0e0c14);--card:light-dark(#ffffff,#17141f);--card2:light-dark(#f0eef8,#1e1a29);--ink:light-dark(#17131f,#f3f1f8);--mut:light-dark(#5f5a6e,#a39db3);--line:light-dark(#e2deec,#2a2537);
+--acc:light-dark(#6d3df2,#8b5cf6);--acc2:light-dark(#5b2fd6,#a78bfa);--accbg:light-dark(#efe9ff,#251c3d);--night:#100d18;--night2:#1a1527;--nink:#f3f1f8;--nmut:#a39db3;--nline:#2d2640;
+--ok:light-dark(#18794e,#4ade80);--warn:light-dark(#a15c00,#fbbf24);--c1:#d4842a;--c2:#2aa58a;--cy:#a173ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.big{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+h1{font-size:22px;margin:0;font-weight:800}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--acc2)}
+.top{background:var(--night);color:var(--nink);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--nline)}
+.bar{display:flex;align-items:center;gap:16px;max-width:1240px;margin:auto;padding:12px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo svg{flex:none}
+.logo small{display:block;font-size:12.5px;color:var(--nmut);font-weight:400}
+.bar .sp{flex:1}
+.bar select{width:auto;min-height:38px;background:var(--night2);color:var(--nink);border-color:var(--nline);font-size:14px;padding:4px 10px}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+nav a{flex:none;color:#c9c3d8;text-decoration:none;padding:11px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:#fff;border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 40px}
+section[hidden],[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
+.stack>*+*{margin-top:20px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 16px}
+.night{background:radial-gradient(120% 140% at 100% 0%,#2a1d4d 0%,var(--night) 55%);color:var(--nink);border:1px solid var(--nline);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.night .hint,.night .lbl{color:var(--nmut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lbl{font-size:14px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(56px,10vw,104px);line-height:.95;font-weight:800}
+.big span{font-size:clamp(18px,2vw,22px);color:var(--nmut);font-weight:600;margin-left:8px;letter-spacing:0}
+.kvs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
+.kv{display:flex;flex-direction:column}.kv b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:22px;font-weight:700;white-space:nowrap}.kv i{font-style:normal;font-size:13px;color:var(--mut)}
+.night .kv i{color:var(--nmut)}
+.verdict{margin-top:18px;padding:12px 16px;border-radius:12px;border:1px solid var(--nline);background:#ffffff08;font-size:15px}
+.verdict.ok{border-color:#4ade8066}.verdict.warn{border-color:#fbbf2480}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.f>label:first-child,.nomt{margin-top:0}
+input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+textarea{min-height:90px;font-size:14px}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--card2)}
+.gbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gbtn em{font-style:normal;color:var(--acc2);font-size:14px;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:36px;padding:4px 12px;border-radius:99px;font-size:14px;background:var(--card2)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:38px}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.chart{min-height:280px;background:var(--night);border-radius:14px;margin-top:12px;overflow:hidden}
+.tip{position:absolute;pointer-events:none;background:#f3f1f8;color:#17131f;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;white-space:nowrap;box-shadow:0 6px 18px #0007;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.glist{margin-top:12px;border-top:1px solid var(--line)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.grow.cur{background:var(--accbg);border-radius:10px}
+.grow .gn{font-weight:600}.grow .gc{font-size:12.5px;color:var(--mut)}
+.grow .gv{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:22px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grow .gv small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--mut)}
+.grow .ga{display:flex;gap:6px}
+@media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr) auto}.grow .ga{grid-column:1/-1}}
+.more{margin-top:12px}
+details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+details>summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--accbg);color:var(--acc2);margin-right:10px;flex:none}
+details[open]>summary::before{content:"−"}
+ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin-bottom:6px}
+ul.li{margin:4px 0 0;padding-left:20px}ul.li li{margin-bottom:6px}
+.meter{margin:22px 0 6px}.mtrack{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#f472b6,#8b5cf6 50%,#38bdf8)}
+.mtrack i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--night);box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%);transition:left .4s}
+.mlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--nmut);margin-top:8px}
+.arch{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(26px,4vw,38px);font-weight:800;color:#c4b5fd;line-height:1.05;margin:4px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--nline)}
+/* arena */
+.arena{position:relative;background:#07060b;border-radius:16px;overflow:hidden;aspect-ratio:16/9;max-height:72vh;width:100%;margin-top:16px;border:1px solid var(--nline)}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#07060bcc;color:#f3f1f8;padding:20px;cursor:pointer}
+.ov b{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(18px,3vw,30px);margin-bottom:6px}.ov span{color:#c9c3d8;font-size:15px}
+.ov .pl{width:72px;height:72px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 0 0 10px #8b5cf62e}
+.arena:fullscreen{max-height:none;border-radius:0;aspect-ratio:auto}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 14px;align-items:end}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:26px;font-weight:700;line-height:1.1;white-space:nowrap}.tile i{font-style:normal;font-size:13px;color:var(--mut)}
+.tile.hl{background:var(--acc);border-color:var(--acc);color:#fff}.tile.hl i{color:#efe9ff}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;background:var(--accbg);color:var(--acc2)}
+.badge.w{background:#fbbf2426;color:var(--warn)}.badge.g{background:#4ade8026;color:var(--ok)}
+.recs li{margin-bottom:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.opt{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:var(--card2)}
+.opt.win{border-color:var(--acc)}
+.opt .num{font-size:clamp(32px,5vw,46px);font-weight:800;line-height:1}.opt .ol{font-weight:700;color:var(--acc2)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--acc)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
+.chk label{margin:0;font-weight:400;font-size:16px}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .tt{font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:#06050acc;display:grid;place-items:start center;padding:6vh 12px;z-index:50}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;width:min(560px,100%);max-height:84vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.mlist{overflow:auto;padding:6px 8px 12px}
+.mlist h4{margin:12px 8px 4px;font-size:12.5px;color:var(--mut);font-weight:700}
+.mlist button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:transparent;font-weight:500;min-height:42px}
+.mlist button:hover,.mlist button.on{background:var(--accbg)}
+.mlist button small{color:var(--mut);font-weight:400;font-size:12.5px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#8b5cf6" stroke-width="3"/><circle cx="17" cy="17" r="3.5" fill="#f3f1f8"/><path d="M17 1v8M17 25v8M1 17h8M25 17h8" stroke="#f3f1f8" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><h1>SensLab</h1><small data-t="brand_sub"></small></div></a>
+    <span class="sp"></span>
+    <select id="langSel" aria-label="Lingua / Language"><option value="it">IT</option><option value="en">EN</option></select>
+  </div>
+  <nav id="nav">
+    <a href="#home" data-t="nav_home"></a><a href="#test" data-t="nav_test"></a><a href="#find" data-t="nav_find"></a><a href="#profile" data-t="nav_profile"></a><a href="#guide" data-t="nav_guide"></a>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="v-home" class="stack">
+  <div class="card" id="onb" hidden>
+    <h2 data-t="ob_title"></h2><p class="hint" data-t="ob_sub"></p>
+    <div class="g3" style="margin-top:8px">
+      <div class="f"><label for="obDpi" data-t="ob_dpi"></label><input id="obDpi" type="number" inputmode="numeric" min="100" step="50" value="800"><p class="hint" data-t="ob_dpi_h"></p></div>
+      <div class="f"><label data-t="ob_game"></label><button class="gbtn" id="obGame"></button>
+        <label for="obSens" data-t="ob_sens"></label><input id="obSens" type="number" inputmode="decimal" step="any" min="0"><p class="hint" data-t="ob_sens_h"></p></div>
+      <div class="f"><label data-t="ob_pad"></label><div class="chips" id="obPad"></div><input id="obPadC" type="number" step="0.5" min="10" aria-label="cm" style="margin-top:8px">
+        <label for="obMouse" data-t="ob_mouse"></label><input id="obMouse" type="number" step="0.1" min="4" max="10" value="6.5"></div>
+    </div>
+    <div class="btns"><button class="pri" id="obGo" data-t="ob_go"></button></div>
+  </div>
+
+  <div class="night">
+    <div class="hero">
+      <div>
+        <div class="lbl" data-t="your_sens"></div>
+        <div class="big" id="hCm">—<span>cm/360°</span></div>
+        <div class="hint" id="hIn" style="margin-top:8px"></div>
+        <div class="kvs" id="hKv"></div>
+      </div>
+      <div><div class="lbl" id="padLbl"></div><div class="fig" id="padFig" style="min-height:230px;margin-top:8px"><svg id="padSvg" role="img"></svg></div></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="g2">
+    <div class="card f">
+      <h3 data-t="main_game"></h3>
+      <button class="gbtn" id="mGame"></button>
+      <div class="g3" style="grid-template-columns:1fr 1fr">
+        <div><label for="mSens" data-t="sens_lbl"></label><input id="mSens" type="number" inputmode="decimal" step="any" min="0"></div>
+        <div><label for="mDpi" data-t="dpi_lbl"></label><input id="mDpi" type="number" inputmode="numeric" min="100" step="50"></div>
+      </div>
+      <p class="hint" id="mNote"></p><p class="hint" data-t="main_hint"></p>
+    </div>
+    <div class="card f">
+      <h3 data-t="space_title"></h3><p class="hint" data-t="space_sub"></p>
+      <div class="g3" style="grid-template-columns:1fr 1fr">
+        <div><label for="spCm" data-t="space_cm"></label><input id="spCm" type="number" inputmode="decimal" min="5" step="0.5"></div>
+        <div><label for="spAng" data-t="space_ang"></label><select id="spAng"><option value="180">180°</option><option value="225">225°</option><option value="270">270°</option><option value="360">360°</option></select></div>
+      </div>
+      <div class="kvs"><div class="kv"><b id="spRes">—</b><i data-t="space_res"></i></div><div class="kv"><b id="spSens">—</b><i id="spSensL"></i></div></div>
+      <p class="hint" id="spMsg"></p>
+      <div class="btns"><button class="pri" id="spUse" data-t="space_use"></button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="all_title"></h2><p class="hint" data-t="all_sub"></p>
+    <input id="q" type="search" style="margin-top:14px" aria-label="search">
+    <div class="chips" id="chips" style="margin-top:10px"></div>
+    <div class="glist" id="glist"></div>
+    <div class="btns"><button id="moreBtn" class="sm"></button></div>
+    <details id="calBox" class="more"><summary data-t="cal_title"></summary>
+      <p class="hint" data-t="cal_sub"></p>
+      <ol class="steps"><li data-t="cal_s1"></li><li data-t="cal_s2"></li><li data-t="cal_s3"></li><li data-t="cal_s4"></li></ol>
+      <label data-t="cal_game"></label><button class="gbtn" id="calGame"></button>
+      <div id="calNameWrap" hidden><label for="calName" data-t="cal_name"></label><input id="calName"></div>
+      <div class="g3"><div><label for="calSens" data-t="cal_sens"></label><input id="calSens" type="number" inputmode="decimal" step="any"></div><div><label for="calCm" data-t="cal_cm"></label><input id="calCm" type="number" inputmode="decimal" step="0.1"></div><div><label for="calYaw" data-t="cal_yaw"></label><input id="calYaw" type="number" step="any"></div></div>
+      <p class="hint" id="calInfo"></p>
+      <div class="btns"><button class="pri" id="calSave" data-t="cal_save"></button></div>
+    </details>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="v-test" class="stack" hidden>
+  <div class="card">
+    <h2 data-t="test_title"></h2><p class="hint" data-t="test_sub"></p>
+    <div class="ctl" style="margin-top:10px">
+      <div><label for="tMode" data-t="t_mode"></label><select id="tMode"><option value="full" data-t="m_full"></option><option value="flick" data-t="m_flick"></option><option value="track" data-t="m_track"></option><option value="micro" data-t="m_micro"></option></select></div>
+      <div><label data-t="t_with"></label><button class="gbtn" id="tGame"></button></div>
+      <div><label for="tSens" data-t="sens_lbl"></label><input id="tSens" type="number" inputmode="decimal" step="any" min="0"></div>
+      <div><button id="tFs" data-t="t_fs" style="width:100%"></button></div>
+    </div>
+    <div id="tHost"></div>
+    <p class="hint" id="tRaw"></p>
+  </div>
+  <div id="tRes"></div>
+</section>
+
+<!-- FIND -->
+<section id="v-find" class="stack" hidden>
+  <div class="card">
+    <h2 data-t="find_title"></h2><p class="hint" data-t="find_sub"></p>
+    <div class="seg" id="fMode" style="margin-top:12px"><button data-m="app" data-t="fm_app"></button><button data-m="game" data-t="fm_game"></button></div>
+    <div class="ctl" style="margin-top:6px">
+      <div><label data-t="f_game"></label><button class="gbtn" id="fGame"></button></div>
+      <div><label for="fBase" data-t="f_base"></label><input id="fBase" type="number" inputmode="decimal" step="any" min="0"></div>
+      <div class="btns" style="margin-top:0"><button class="pri" id="fStart" data-t="f_start"></button><button id="fReset" data-t="f_reset"></button></div>
+    </div>
+    <p class="hint" id="fTx"></p>
+  </div>
+  <div class="card" id="fPanel"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="v-profile" class="stack" hidden>
+  <div class="night" id="pCard"></div>
+  <div class="card f">
+    <h2 data-t="pr_edit"></h2>
+    <div class="g3">
+      <div><label for="pName" data-t="pr_name"></label><input id="pName" maxlength="40"></div>
+      <div><label for="pMouse" data-t="pr_mouse"></label><input id="pMouse" maxlength="60" data-tp="pr_mouse_ph"></div>
+      <div><label for="pDpi" data-t="dpi_lbl"></label><input id="pDpi" type="number" inputmode="numeric" min="100" step="50"></div>
+      <div><label for="pHz" data-t="pr_hz"></label><select id="pHz"><option>125</option><option>250</option><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></select></div>
+      <div><label for="pMw" data-t="pr_mw"></label><input id="pMw" type="number" step="0.1" min="4" max="10"></div>
+      <div><label for="pPw" data-t="pr_pw"></label><input id="pPw" type="number" step="0.5" min="10" max="150"></div>
+      <div><label for="pSpace" data-t="pr_space"></label><input id="pSpace" type="number" step="0.5" min="5"><p class="hint" data-t="pr_space_h"></p></div>
+      <div><label for="pGrip" data-t="pr_grip"></label><select id="pGrip"><option value="" data-t="grip_unk"></option><option value="palm" data-t="grip_palm"></option><option value="claw" data-t="grip_claw"></option><option value="tip" data-t="grip_tip"></option></select></div>
+      <div><label for="pFov" data-t="pr_fov"></label><select id="pFov"><option>90</option><option>103</option><option>106</option><option>110</option></select></div>
+    </div>
+    <div class="btns"><button id="bkCopy" data-t="bk_copy"></button><button id="bkShow" data-t="bk_imp"></button><button id="rst" data-t="reset"></button></div>
+    <div id="bkBox" hidden style="margin-top:12px"><textarea id="bkTxt" data-tp="bk_ph"></textarea><div class="btns"><button class="pri" id="bkDo" data-t="bk_do"></button></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3 data-t="strengths"></h3><ul class="li" id="pPro"></ul><h3 style="margin-top:16px" data-t="train_it"></h3><ul class="li" id="pCon"></ul></div>
+    <div class="card"><h3 data-t="roles"></h3><ul class="li" id="pRoles"></ul><h3 style="margin-top:16px" data-t="train_title"></h3><div id="pTrain"></div></div>
+  </div>
+  <div class="card">
+    <h2 data-t="hist_title"></h2><p class="hint" data-t="hist_sub"></p>
+    <div class="fig chart" id="hFig" style="min-height:220px"><svg id="hSvg" role="img"></svg><div class="tip" id="hTip"></div></div>
+    <ul class="tl" id="hList"></ul>
+  </div>
+  <div class="card">
+    <h2 data-t="tests_title"></h2>
+    <div id="tHist"></div>
+  </div>
+  <div class="card">
+    <h2 data-t="pro_title"></h2><p class="hint" id="proSub"></p>
+    <div class="fig chart" id="proFig"><svg id="proSvg" role="img"></svg><div class="tip" id="proTip"></div></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i><span data-t="pro_cs"></span></span><span><i style="background:var(--c2)"></i><span data-t="pro_val"></span></span><span><i style="background:var(--cy)"></i><span data-t="you"></span></span></div>
+    <details class="more"><summary data-t="pro_src"></summary>
+      <ul class="li"><li>CS2 · 1.007 pro · eDPI median 800 · middle half 704–960 eDPI → 43–59 cm · <a href="https://csdb.gg/data/pro-player-settings/">CSDB.gg</a>, <a href="https://turbosmurfs.gg/article/best-cs2-mouse-settings">TurboSmurfs</a></li>
+      <li>Valorant · 668 pro · eDPI median 231 → 56.5 cm · <a href="https://www.setup.gg/game/valorant/best-sens/">setup.gg / ProSettings</a></li></ul>
+      <p class="hint" data-t="pro_note"></p></details>
+  </div>
+  <div class="card">
+    <h2 data-t="curve_title"></h2><p class="hint" id="curveSub"></p>
+    <div class="fig chart" id="curveFig"><svg id="curveSvg" role="img"></svg><div class="tip" id="curveTip"></div></div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section id="v-guide" class="stack" hidden>
+  <div><h2 data-t="gd_title"></h2><p class="hint" data-t="gd_sub"></p></div>
+  <div class="g2" id="gdCols"></div>
+</section>
+</main>
+<footer data-t="footer"></footer>
+
+<div class="modal" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickT">
+  <div class="mbox"><div class="mhead"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="pickT" class="nomt" data-t="pick_title"></h3><button class="sm" id="pickX" data-t="close"></button></div>
+    <input id="pickQ" type="search" data-tp="pick_ph" style="margin-top:10px" autocomplete="off"></div>
+    <div class="mlist" id="pickL"></div></div>
+</div>
+<div class="modal" id="cfm" hidden role="dialog" aria-modal="true"><div class="mbox" style="padding:20px"><p id="cfmT" style="font-weight:600"></p><div class="btns"><button class="pri" id="cfmY"></button><button id="cfmN"></button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="i18n.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
